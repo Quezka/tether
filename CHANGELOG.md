@@ -2,6 +2,10 @@
 
 All notable changes to Tether. Versions follow [Semantic Versioning](https://semver.org).
 
+## [0.6.0] - 2026-11-30
+
+- **Tether on Windows.** The computer app now runs on Windows 10 and 11 too: tray icon, notifications, clipboard, sending files, start with the computer. Quay offers it. Bluetooth stays Linux-only (Wi-Fi and the relay work on both).
+
 ## [0.5.1] - 2026-11-30
 
 - **Start-up screen:** the app's icon and name in its own colour for a moment while it opens, like the other suite apps.

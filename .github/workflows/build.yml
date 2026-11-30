@@ -68,8 +68,49 @@ jobs:
           name: Tether-Android
           path: dist/*.apk
 
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check out suite-rs at the pinned commit
+        shell: bash
+        run: |
+          git clone --quiet https://github.com/Quezka/suite-rs.git suite-rs
+          git -C suite-rs checkout --quiet "$(cat suite-rs.ref)"
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: suite-rs
+      - name: Build
+        run: cargo build --release -p tether --manifest-path suite-rs/Cargo.toml
+      - name: Install Inno Setup (if the runner lacks it)
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) {
+            choco install innosetup -y --no-progress
+          }
+      - name: Make the setup
+        shell: bash
+        env:
+          MSYS_NO_PATHCONV: "1"
+          MSYS2_ARG_CONV_EXCL: "*"
+        run: |
+          version=$(grep -m1 '^version' suite-rs/crates/tether/Cargo.toml | cut -d'"' -f2)
+          mkdir -p app dist
+          cp suite-rs/target/release/tether.exe app/Tether.exe
+          app/Tether.exe --write-icon dist/tether.ico
+          "/c/Program Files (x86)/Inno Setup 6/ISCC.exe" \
+            "/DAppVersion=$version" "/DPublisher=Quezka" "/DHomepage=https://github.com/Quezka/tether" \
+            "/DSourceDir=$(cygpath -w "$PWD/app")" "/DIconFile=$(cygpath -w "$PWD/dist/tether.ico")" \
+            "/DOutputDir=$(cygpath -w "$PWD/dist")" packaging/tether.iss
+      - uses: actions/upload-artifact@v4
+        with:
+          retention-days: 1
+          name: Tether-Windows
+          path: dist/*-setup.exe
+
   release:
-    needs: [desktop, android]
+    needs: [desktop, android, windows]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     permissions:
@@ -91,6 +132,9 @@ jobs:
 
           **Computer (Debian / Ubuntu):** `sudo apt install ./quezka-tether_*_amd64.deb`, then open Tether and press *Pair a phone*.
 
+          **Computer (Windows 10/11):** run `Tether-…-windows-x64-setup.exe` (installs for your user; not code-signed, so
+          SmartScreen may warn: *More info → Run anyway*). Allow it on private networks when Windows asks, so the phone can find it.
+
           **Phone (Android 9+):** install `Tether-…-android.apk`, open it on the same Wi-Fi, pick your computer and type
           the code it shows. Then give it notification access and allow messages and calls.
 
@@ -98,4 +142,4 @@ jobs:
           its address in *Away from Wi-Fi* on both the computer and the phone. Messages stay encrypted end to end.
           NOTES
           gh release create "$GITHUB_REF_NAME" --verify-tag --title "Tether $version" --notes-file notes.md \
-            artifacts/Tether-Linux/*.deb artifacts/Tether-Linux/tether-relay-* artifacts/Tether-Android/*.apk
+            artifacts/Tether-Linux/*.deb artifacts/Tether-Linux/tether-relay-* artifacts/Tether-Android/*.apk artifacts/Tether-Windows/*-setup.exe
