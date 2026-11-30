@@ -2,6 +2,10 @@
 
 All notable changes to Tether. Versions follow [Semantic Versioning](https://semver.org).
 
+## [0.5.1] - 2026-11-30
+
+- **Start-up screen:** the app's icon and name in its own colour for a moment while it opens, like the other suite apps.
+
 ## [0.5.0] - 2026-11-30
 
 - **Find my phone:** Phone › Find my phone rings it loudly for a minute, even on silent (stop it from either side).

@@ -19,8 +19,8 @@ android {
         applicationId = "io.github.quezka.tether"
         minSdk = 28
         targetSdk = 35
-        versionCode = 401
-        versionName = "0.5.0"
+        versionCode = 402
+        versionName = "0.5.1"
     }
     signingConfigs {
         create("release") {
