@@ -25,7 +25,7 @@ class NotifWatcher : NotificationListenerService() {
         }
     }
 
-    override fun onListenerConnected() { instance = this }
+    override fun onListenerConnected() { instance = this; Media.watch(this) }
     override fun onListenerDisconnected() { instance = null }
 
     override fun onNotificationPosted(sbn: StatusBarNotification) {

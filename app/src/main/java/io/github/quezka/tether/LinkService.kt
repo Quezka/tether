@@ -172,6 +172,7 @@ class LinkService : Service() {
             l = Link(store, phoneName(), { handle(l, it) }) { name ->
                 status(id, getString(if (l.viaRelay) R.string.connected_relay else R.string.connected_to, name))
                 sendBattery(link = l)
+                Media.report()
             }
             l.computerId = id
             links[id] = l
@@ -203,6 +204,7 @@ class LinkService : Service() {
             l = Link(store, phoneName(), { handle(l, it) }) { name ->
                 status(id, getString(R.string.connected_bluetooth, name))
                 sendBattery(link = l)
+                Media.report()
             }
             l.computerId = id
             l.viaBluetooth = true
@@ -226,6 +228,11 @@ class LinkService : Service() {
             "sms_get" -> from.send(smsList())
             "call_answer" -> calling { acceptRingingCall() }
             "call_reject" -> calling { endCall() }
+            "ring" -> Ringer.start(this)
+            "ring_stop" -> Ringer.stop(this)
+            "open_url" -> Links.show(this, m.optString("url"))
+            "media_cmd" -> Media.command(m.optString("cmd"))
+            "media_get" -> Media.report()
             "clip" -> getSystemService(ClipboardManager::class.java)
                 .setPrimaryClip(ClipData.newPlainText("Tether", m.optString("text")))
             "file_start" -> incoming[m.optString("id")] = m.optString("name") to java.io.ByteArrayOutputStream()

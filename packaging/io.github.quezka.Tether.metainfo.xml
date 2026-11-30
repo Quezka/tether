@@ -15,6 +15,9 @@
   <provides><binary>tether</binary></provides>
   <url type="homepage">https://github.com/Quezka/tether</url>
   <releases>
+    <release version="0.5.0" date="2026-11-30">
+      <description><p>Find my phone, now playing controls, send a link, new conversations, low battery alert.</p></description>
+    </release>
     <release version="0.4.0" date="2026-11-19"><description><p>Bluetooth link when there is no Wi-Fi; relay fallback fixed.</p></description></release>
     <release version="0.3.0" date="2026-11-16">
       <description>

@@ -43,4 +43,10 @@
     <string name="connected_bluetooth">Connesso a %1$s (via Bluetooth)</string>
     <string name="bluetooth_title">Connetti anche via Bluetooth</string>
     <string name="bluetooth_hint">Da vicino, senza Wi-Fi. Prima accoppia il telefono con il computer nelle impostazioni Bluetooth di Android, poi attiva la stessa opzione in Tether sul computer.</string>
+    <string name="channel_ring">Trova il telefono</string>
+    <string name="ringing_title">Il telefono sta squillando</string>
+    <string name="ringing_text">Tether: il computer sta cercando questo telefono.</string>
+    <string name="ringing_stop">Ferma</string>
+    <string name="channel_links">Link</string>
+    <string name="link_title">Link dal computer</string>
 </resources>

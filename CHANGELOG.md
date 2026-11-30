@@ -2,6 +2,15 @@
 
 All notable changes to Tether. Versions follow [Semantic Versioning](https://semver.org).
 
+## [0.5.0] - 2026-11-30
+
+- **Find my phone:** Phone › Find my phone rings it loudly for a minute, even on silent (stop it from either side).
+- **Now playing:** what the phone is playing shows under Phone, with previous / play-pause / next.
+- **Send a link:** under Files, type or paste a link (or leave the box empty to send the one on your clipboard); the phone shows it as a notification that opens it.
+- **New conversations:** type a number above the conversation list to text someone new.
+- **Low battery:** the computer tells you when the phone drops to 15% unplugged.
+- The sidebar and the conversation list can be widened by dragging their edge.
+
 ## [0.4.0] - 2026-11-19
 
 - **Bluetooth:** with no Wi-Fi around, the phone reaches a computer it's Bluetooth-paired with directly. Turn on "Also connect over Bluetooth" on both (Linux computers).

@@ -43,4 +43,10 @@
     <string name="connected_bluetooth">Подключено к %1$s (через Bluetooth)</string>
     <string name="bluetooth_title">Подключаться и по Bluetooth</string>
     <string name="bluetooth_hint">Рядом, без Wi-Fi. Сначала соедините телефон с компьютером в настройках Bluetooth Android и включите эту же опцию в Tether на компьютере.</string>
+    <string name="channel_ring">Найти телефон</string>
+    <string name="ringing_title">Телефон звонит</string>
+    <string name="ringing_text">Tether: компьютер ищет этот телефон.</string>
+    <string name="ringing_stop">Стоп</string>
+    <string name="channel_links">Ссылки</string>
+    <string name="link_title">Ссылка с компьютера</string>
 </resources>

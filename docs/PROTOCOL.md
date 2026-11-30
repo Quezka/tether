@@ -21,9 +21,10 @@ Every frame: 4-byte big-endian length (1 … 4 MiB), then the payload.
 ## Messages (JSON, field `t`)
 Phone → computer: `notif {key, app, title, text, reply}`, `notif_removed {key}`, `sms_list {threads:[{addr,name,
 messages:[{in,body,at}]}]}`, `sms_in {addr,name,body,at}`, `call {state: ringing|offhook|idle, number, name}`,
-`battery {level, charging}`, `clip {text}`, `ping`.
+`battery {level, charging}`, `clip {text}`, `media {app,title,artist,playing}` (no title = nothing playing), `ping`.
 Computer → phone: `reply {key,text}`, `dismiss {key}`, `sms_send {addr,body}`, `sms_get`, `call_answer`,
-`call_reject`, `clip {text}`.
+`call_reject`, `clip {text}`, `ring` / `ring_stop` (find my phone), `open_url {url}` (http/https only; shown as a
+notification to tap), `media_cmd {cmd: play_pause|next|previous}`, `media_get`.
 Both ways: `file_start {id,name,size}`, `file_piece {id,data:b64}`, `file_end {id}` (pieces ≤ 1 MiB).
 
 ## Relay (away from Wi-Fi, 0.3)
