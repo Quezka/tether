@@ -2,6 +2,10 @@
 
 All notable changes to Tether. Versions follow [Semantic Versioning](https://semver.org).
 
+## [0.6.1] - 2026-12-09
+
+- **One look everywhere:** buttons, dropdowns, list rows and toolbar buttons now look and respond the same in every suite app: a soft highlight under the pointer, a press effect, and a clear ring around whatever has the keyboard focus. Dropdowns open the suite's own menu instead of the plain one.
+
 ## [0.6.0] - 2026-11-30
 
 - **Tether on Windows.** The computer app now runs on Windows 10 and 11 too: tray icon, notifications, clipboard, sending files, start with the computer. Quay offers it. Bluetooth stays Linux-only (Wi-Fi and the relay work on both).
