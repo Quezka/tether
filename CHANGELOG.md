@@ -2,6 +2,14 @@
 
 All notable changes to Tether. Versions follow [Semantic Versioning](https://semver.org).
 
+## [0.7.0] - 2026-12-14
+
+- **A fresh look for every screen.** Bigger text and bigger buttons and click targets, easier to read and to hit.
+- Empty lists and pages now say what goes there and how to add the first item, instead of showing a blank space.
+- Dialog buttons always stay visible, even when the dialog is taller than the window.
+- Every screen fits small laptop screens (1366x768) and narrow windows.
+- Fields and buttons match the other Quezka apps, and the connection status is clearer.
+
 ## [0.6.1] - 2026-12-09
 
 - **One look everywhere:** buttons, dropdowns, list rows and toolbar buttons now look and respond the same in every suite app: a soft highlight under the pointer, a press effect, and a clear ring around whatever has the keyboard focus. Dropdowns open the suite's own menu instead of the plain one.
